@@ -24,7 +24,7 @@ What I really wanted to dig into was card games specifically, because I had a ha
 
 So I set myself two goals. The first was to research how we can save time when developing card games. The second was to build an environment where I could test how such tools actually hold up over time, not just in a demo.
 
-That environment is **Cards and Bunkers**, the multiplayer card game my team is making in Unreal Engine 5. It's in the same family as the Swedish game *Skitgubbe*: you play cards onto a shared pile and have to beat its value, four of the same value burns the pile, and you can steal cards from each other. The first player out of cards wins the round. My teammate Magnus built most of the game loop and networking. My part was the card system, and the tool designers use to make cards.
+That environment is **Card Caboose**, the multiplayer card game my team is making in Unreal Engine 5. It's in the same family as the Swedish game *Skitgubbe*: you play cards onto a shared pile and have to beat its value, four of the same value burns the pile, and you can steal cards from each other. The first player out of cards wins the round. My teammate Magnus built most of the game loop and networking. My part was the card system, and the tool designer used to make cards.
 
 Who is this for? Programmers about to build their first editor tool, designers who want to know how a card becomes data, and anyone who's ever wondered why "just add one more card" is never *just* one more card. I'll show the patterns I used with diagrams, real code from the project, and the days things went wrong. A few of those days had tears in them.
 
