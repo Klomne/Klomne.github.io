@@ -6,8 +6,11 @@ title: How are design tools made in digital card games?
 *A thesis journey through building a card designer in Unreal Engine 5.*
 *Gustav Engelbrektsson · Game Programming, YRGO · Autumn 2026*
 
-> 📷 **Picture to add:** a short gameplay GIF of Cards and Bunkers as the opening image (a card being dragged onto the pile and the pile burning works well).
-> Suggested file: `assets/images/hero-gameplay.gif`
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
+  <img src="assets/images/game-title.png"
+       alt="Code example for first data asset"
+       style="width: 90%; height: auto; object-fit: contain;">
+</div>
 
 * Table of contents
 {:toc}
