@@ -59,13 +59,13 @@ By day two I had something running. I created a `UCardDataAsset` class in C++ wi
 
 <div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
 
-  <img src="{{ '/assets/images/day02-first-data-asset.png' | relative_url }}"
+  <img src="assets/images/day02-first-data-asset.png"
        alt="Code example for first data asset"
-       style="flex: 1 1 0; min-width: 0; width: 50%; height: auto;">
+       style="width: 50%; height: auto; object-fit: contain;">
 
-  <img src="{{ '/assets/images/day02-first-data-asset-visualized.png' | relative_url }}"
+  <img src="assets/images/day02-first-data-asset-visualized.png"
        alt="Result when called in UE5"
-       style="flex: 1 1 0; min-width: 0; width: 50%; height: auto;">
+       style="width: 50%; height: auto; object-fit: contain;">
 
 </div>
 
