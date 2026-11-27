@@ -57,9 +57,17 @@ Day one was a lecture, a fresh logbook, an empty Miro board and a lot of YouTube
 
 By day two I had something running. I created a `UCardDataAsset` class in C++ with the `BlueprintType` and `Blueprintable` specifiers, so that it showed up inside the Unreal editor after building in Visual Studio. I had to fight Unreal and Visual Studio for a while before they agreed to work together again. We'll see how long that friendship lasts.
 
-> 📷 **Picture to add:** logbook day 2, the first `UCardDataAsset` code next to the very first Card Designer window (Card Texture, Base Value and an Effects array).
-> Suggested file: `assets/images/day02-first-data-asset.png`
-![Code example for first data asset](assets/images/day02-first-data-asset.png) ![Result when called in UE5](assets/images/day02-first-data-asset-visualized.png)
+![Code example for first data asset](assets/images/day02-first-data-asset.png)
+![Result when called in UE5](assets/images/day02-first-data-asset-visualized.png)
+
+Example 1             |  Example 2
+:-------------------------:|:-------------------------:
+![Code example for first data asset](assets/images/day02-first-data-asset.png)  |  ![Result when called in UE5](assets/images/day02-first-data-asset-visualized.png)
+
+<p float="left">
+  <img src="/assets/images/day02-first-data-asset.png" width="100" />
+  <img src="assets/images/day02-first-data-asset-visualized.png" width="100" /> 
+</p>
 
 The result made me feel incredibly confident about just going for it, and *that* was the red flag. What had I missed? What alternatives were left? My supervisor Mike agreed that the path probably was right, but that I should know *why* it was right by properly ruling out the others. So that's what the next week was for.
 
