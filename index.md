@@ -57,17 +57,17 @@ Day one was a lecture, a fresh logbook, an empty Miro board and a lot of YouTube
 
 By day two I had something running. I created a `UCardDataAsset` class in C++ with the `BlueprintType` and `Blueprintable` specifiers, so that it showed up inside the Unreal editor after building in Visual Studio. I had to fight Unreal and Visual Studio for a while before they agreed to work together again. We'll see how long that friendship lasts.
 
-![Code example for first data asset](assets/images/day02-first-data-asset.png)
-![Result when called in UE5](assets/images/day02-first-data-asset-visualized.png)
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
 
-Example 1             |  Example 2
-:-------------------------:|:-------------------------:
-![Code example for first data asset](assets/images/day02-first-data-asset.png)  |  ![Result when called in UE5](assets/images/day02-first-data-asset-visualized.png)
+  <img src="{{ '/assets/images/day02-first-data-asset.png' | relative_url }}"
+       alt="Code example for first data asset"
+       style="flex: 1 1 0; min-width: 0; width: 50%; height: auto;">
 
-<p float="left">
-  <img src="/assets/images/day02-first-data-asset.png" width="100" />
-  <img src="assets/images/day02-first-data-asset-visualized.png" width="100" /> 
-</p>
+  <img src="{{ '/assets/images/day02-first-data-asset-visualized.png' | relative_url }}"
+       alt="Result when called in UE5"
+       style="flex: 1 1 0; min-width: 0; width: 50%; height: auto;">
+
+</div>
 
 The result made me feel incredibly confident about just going for it, and *that* was the red flag. What had I missed? What alternatives were left? My supervisor Mike agreed that the path probably was right, but that I should know *why* it was right by properly ruling out the others. So that's what the next week was for.
 
