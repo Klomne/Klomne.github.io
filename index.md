@@ -6,8 +6,11 @@ title: How are design tools made in digital card games?
 *A thesis journey through building a card designer in Unreal Engine 5.*
 *Gustav Engelbrektsson · Game Programming, YRGO · Autumn 2026*
 
-> 📷 **Picture to add:** a short gameplay GIF of Cards and Bunkers as the opening image (a card being dragged onto the pile and the pile burning works well).
-> Suggested file: `assets/images/hero-gameplay.gif`
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
+  <img src="assets/images/game-title.png"
+       alt="Code example for first data asset"
+       style="width: 90%; height: auto; object-fit: contain;">
+</div>
 
 * Table of contents
 {:toc}
@@ -73,7 +76,7 @@ The result made me feel incredibly confident about just going for it, and *that*
 
 ### What does the industry actually do?
 
-The first surprise was that most public "card tools" aren't about behaviour at all. Many designers prototype outside the engine with tools like **nanDECK**, **Component Studio**, **Squib**, **Card Maker**, or just Photoshop and GIMP. They lay out cards, print them, and playtest with friends. Those tools are great at templates for title, image, cost, frame and colour theme, but they don't help with a card that *does* something in code.
+The first surprise was that most common "card tools" aren't engine tools at all. Many designers prototype outside the engine with tools like **nanDECK**, **Component Studio**, **Squib**, **Card Maker**, or just Photoshop and GIMP. They lay out cards, print them, and playtest with friends. Those tools are great at templates for title, image, cost, frame and colour theme, but they don't help anyone inside of game engines nor does it answer any practical questions that I have that's for active development.
 
 Tools inside a developer environment seemed simpler in form and tailor-made for each game. Most of them are in-house and rarely shared. What I found from Unreal's own talks and channels was mostly general advice and surface-level Blueprint features. What I could take from those videos was how to *structure and present* a tool in Unreal's Editor Utility Widgets. My case was different from the layout tools anyway. I didn't need to make cards look right. I needed to make new cards with unique functions whenever we wanted.
 
@@ -81,7 +84,7 @@ The most useful written source was Matthias Steinboeck's thesis *Game Design Pat
 
 ### Five candidates
 
-By week 43 I had listed the approaches I felt "locked into":
+By week 2 I had listed the approaches I felt "locked into":
 
 | Candidate | The idea in one line |
 |---|---|
@@ -95,14 +98,14 @@ To judge them I wrote down the pressures the system was under:
 
 | Pressure | What it meant for us |
 |---|---|
-| **Variety** | Any card can do different things, in any order ("draw 2, discard 1, draw 1"). |
-| **Authoring** | Non-programmers must be able to build cards in a tool, without code. |
+| **Variety** | Any card should be able to do different things, in any order ("draw 2, discard 1, draw 1"). |
+| **Authoring** | Non-programmers must be able to build cards with the tool, without code. |
 | **Growth** | New behaviours must be addable without rewriting old ones, or old cards. |
-| **Per-copy state** | Two 5 of Hearts can differ in a match (one is upgraded). |
+| **Per-copy state** | Two 5 of Hearts can differ in a match (one being upgraded or modified). |
 | **Networking** | Four machines must agree on what happened, with small and trustworthy messages. |
-| **Shipping** | Editor tooling must never end up in the packaged game. |
+| **Shipping** | Editor tooling must is never meant to end up in the packaged game, only serve as an editor tool. |
 
-On day 10 I reported back to Mike: the focus would be a data-driven structure, leaning on the Strategy pattern. In my logbook I wrote "I THINK" in capitals, because at some point you can only speculate so long before you need practical examples. Spoiler: it ended up as a *mix* of patterns, and one of them wasn't Strategy at all.
+On the tenth day I had gotten to a conclusion, the focus would be a data-driven structure, leaning on the Strategy pattern. In my own journal I wrote "I THINK" in capitals, because at some point you can only speculate for so long before you need practical examples. Spoiler: it ended up as a *mix* of patterns, and one of them wasn't Strategy at all.
 
 ### "Data-driven" is a scale, not a yes/no
 
@@ -114,7 +117,7 @@ This picture was the first thing that made the choice feel solid. At **level 1**
 
 ### Composition beats inheritance
 
-The "obvious" object-oriented way to make cards is a class per card: `BP_Card_Two`, `BP_Card_Five`, `BP_Card_Ten`... It falls apart the moment you want a Ten *with* camouflage.
+The "obvious" object-oriented way to make cards is a class per card: `BP_Card_Two`, `BP_Card_Five`, `BP_Card_Ten`... It falls apart the moment you want a Ten *with* any additional effects.
 
 ![Inheritance tree with a duplicated class next to cards built as lists of passives and effects](assets/diagrams/03-inheritance-vs-composition.svg)
 
@@ -128,7 +131,7 @@ An important thing I learned here: I didn't throw away object-oriented programmi
 
 A `UCardDataAsset` describes what a Hearts Ten *is*. This is the **Type Object** pattern: the "type" of a card is data, not a class. The copies moving around in a match are tiny `FNetworkedCard` structs holding a `CardID`, a unique instance ID, an owner and the current value. That's the **Flyweight** pattern: share the heavy, unchanging part and keep the per-copy part small.
 
-It pays off three times. Designers make new cards by making data. Changing the asset changes every copy. And the network only has to send a number like `1009`, because every machine already has the templates on disk. In week 43 we reserved a whole range of IDs for exactly that reason ("Hearts 1" is 1001, "Clubs 1" is 1002, and so on).
+It pays off three times. Designers make new cards by making data. Changing the asset changes every copy. And the network only has to send a number like `1009`, because every machine already has the templates on disk. During the second week we reserved a whole range of IDs for exactly that reason ("Hearts 1" is 1001, "Hearts 2" is 1002, "Hearts 3" is 1003, and so on).
 
 The cost is discipline. If someone stores "times played" inside the shared template, every copy shares that counter. So the rule became: **templates never hold per-copy state.**
 
@@ -230,7 +233,7 @@ This is the process part: how the building blocks came together, and what each w
 
 ![Project timeline from week 42 to week 48](assets/diagrams/12-project-timeline.svg)
 
-### Week 44: building the Card Designer
+### Week 3: building the Card Designer
 
 With the patterns settled, the tool could grow up. The **Card Designer** is an Editor Utility Widget (`EUW_CardDesigner`) on top of a small C++ editor library. That library is a **Facade**: the widget calls simple functions like "save working card", and the library deals with Unreal's AssetTools, Asset Registry, package saving and dialogs behind the scenes.
 
@@ -241,18 +244,48 @@ By the end of the week the tool could create, save, edit and load cards, and kee
 - **Resave All Cards.** When a class or property is renamed, every card asset can be updated in one go instead of by hand. Mass editing was literally one of my research goals.
 - **A registry grid.** Every card as a thumbnail with its ID, so you never have to leave the tool to find one.
 
-> 📷 **Pictures to add (three, from the logbook):**
-> 1. Day 15: the Card Designer with passives and triggers filled in → `assets/images/day15-card-designer.png`
-> 2. Day 18: the three ID status lights (red, yellow, green) → `assets/images/day18-id-lights.png`
-> 3. Day 21: the full tool with the registry grid of all cards → `assets/images/day21-registry-grid.png`
+**The validity lamps**
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
+
+  <img src="assets/images/id-implematation-available-lamp.png"
+       alt="Code example for first data asset"
+       style="width: 30%; height: auto; object-fit: contain;">
+       
+  <img src="assets/images/id-implematation-invalid-lamp.png"
+       alt="Code example for first data asset"
+       style="width: 30%; height: auto; object-fit: contain;">
+       
+  <img src="assets/images/id-implematation-unavailable-lamp.png"
+       alt="Code example for first data asset"
+       style="width: 30%; height: auto; object-fit: contain;">
+</div>
+
+**The old tool in action**
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
+
+  <img src="assets/gifs/toolrecordingsmall.gif"
+       alt="Code example for first data asset"
+       style="width: 80%; height: auto; object-fit: contain;">
+</div>
 
 One rule I made early and never broke: **the `DATA` folder is holy.** The tool only works inside `Game/DATA` and `Game/DATA/Cards`. If something there is moved or renamed by hand, the tool stops working. I kept the editor code in its own module too, so editor tooling can never leak into the shipped game. The game module doesn't even know the tool exists.
 
-### Week 45: content, and the Saturday that went wrong
+### Week 4: content, and the Saturday that went wrong
 
 I used my own tool to create all the cards the base game needed. That was the first real test of whether the tool was worth it. Then I set up three starter decks as Data Tables (`DT_DeckPoker`, `DT_DeckTrimmed`, `DT_DeckHalf`), each row being "which card asset, how many". Data Tables are perfect for that kind of flat, spreadsheet-like data. They're bad for cards themselves, because a table row can't comfortably hold a list of polymorphic effect objects.
 
-> 📷 **Picture to add:** day 22–23, the deck Data Table and the three deck assets → `assets/images/day23-deck-tables.png`
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
+  <img src="assets/images/datatable-example-variants.png"
+       alt="Code example for first data asset"
+       style="width: 30%; height: auto; object-fit: contain;">
+</div>
+
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
+       
+  <img src="assets/images/datatable-example-inside.png"
+       alt="Code example for first data asset"
+       style="width: 60%; height: auto; object-fit: contain;">
+</div>
 
 Then came Saturday. I spent half the day trying to wire everything into Magnus's game loop at once. I drowned in my code and theirs, everything broke, and there were a few tears. After debugging for a while I reverted the whole project to Friday's version.
 
@@ -296,7 +329,7 @@ The queue runs effects first-in-first-out, one at a time, on the server. An effe
 
 > **In plain words:** the queue is a to-do list for card effects. It does one thing at a time, can wait for you to make a choice, and gives up if the list never ends.
 
-### Week 47: rules, rules, rules
+### Week 5: rules, rules, rules
 
 With the core in place, the rest of the game's rules went in one reviewed step at a time:
 
@@ -327,7 +360,11 @@ Even the "you can't end on a special card" rule is defined through data. A speci
 
 To test a card you used to have to play until it showed up, which is slow and random. So I built an in-game **debug menu** (open it with `DebugMenu` in the console). It can give cards, set your hand, set the pile, trigger a card's effects directly, give items and gold, take over the turn and skip to the next phase. A designer can set up an exact situation in seconds. It's compiled out of shipping builds.
 
-> 📷 **Picture to add:** the debug menu open in-game → `assets/images/day39-debug-menu.png`
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
+  <img src="assets/images/debugmenu-ingame.png"
+       alt="Code example for first data asset"
+       style="width: 60%; height: auto; object-fit: contain;">
+</div>
 
 During playtests one bug drove me up the wall: playing 3, 4, 4, 4, 4 didn't burn the pile, even though four of a kind should. I added logging to the server and found that the play never reached it at all. It was a Blueprint/merge issue, not the rules. After that was sorted out it just... worked.
 
@@ -335,7 +372,7 @@ During playtests one bug drove me up the wall: playing 3, 4, 4, 4, 4 didn't burn
 
 ### Working with AI assistants
 
-I want to be open about this, because it's part of how the tool got made. I used Unreal Engine's documentation assistant to research and summarise patterns and alternatives. That's where the "effects are Commands" correction came from. For the C++ implementation, code reviews and cleanups I worked together with Claude, an AI coding assistant. My workflow was always the same: I decided the rules and the design, we reviewed each step as a plan *before* implementing it, then I built, playtested and reported back what broke. The assistants made me faster. They didn't make the decisions. Several times my playtests proved a plan wrong and we changed course. The Saturday lesson applied to AI too: small, reviewed steps.
+I want to be open about this, because it's part of how the tool got made. I used Unreal Engine's documentation assistant to research and summarise patterns and alternatives. That's where the "effects are Commands" correction came from. For the C++ implementation, code reviews and clean-ups I worked together with Claude, an AI coding assistant. My workflow was always the same, I seek a deeper understanding and use the tools to proofread and teach me new things. I then iterate changes and use the assistant for code reviewing and teaching. The assistants made me faster in understanding coding and brainstorming.
 
 ### How to add a new effect (the recipe)
 
@@ -389,13 +426,19 @@ Here's what the finished system gives a designer:
 
 Play it as a 6 onto a pile of 2, 3, 4 and 5, and the pile flips into 6, 5, 4, 3, 2. Then the *new* top card's On Played effects run. The designer never scripted that chain. It falls out of two simple blocks working together, and that's the whole point of the system.
 
-> 📷 **Pictures and GIFs to add:**
-> 1. The Card Designer creating the card above, start to finish (GIF) → `assets/images/make-a-card.gif`
-> 2. Close-up of a card's Details panel with passives and effect lists → `assets/images/details-panel-zoom.png`
-> 3. Reverse Pile in action (GIF) → `assets/images/reverse-pile.gif`
-> 4. A four-of-a-kind burn and the extra play (GIF) → `assets/images/burn.gif`
-> 5. An interjection with the priority window (GIF) → `assets/images/interjection.gif`
-> 6. A Discard choice with the 15-second timer (GIF) → `assets/images/choice.gif`
+**The creation of above example**
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
+  <img src="assets/gifs/ToolExampleCreation.gif"
+       alt="Code example for first data asset"
+       style="width: 80%; height: auto; object-fit: contain;">
+</div>
+
+**The whole tool**
+<div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
+  <img src="assets/images/the-final-tool-look.png"
+       alt="Code example for first data asset"
+       style="width: 80%; height: auto; object-fit: contain;">
+</div>
 
 ---
 
@@ -463,4 +506,4 @@ Life is pretty good.
 
 **Tools used during the work**
 - Unreal Engine documentation assistant (pattern research and summaries).
-- Claude (AI coding assistant) for implementation, reviews and cleanup.
+- Claude (AI coding assistant) for learning, reviews and cleanup.
