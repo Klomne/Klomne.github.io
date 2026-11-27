@@ -51,7 +51,7 @@ Are there tools out there with established rules? Are there paths that are prove
 
 ## Research
 
-### Week 42: starting with a hunch
+### Week 1: starting with a hunch
 
 Day one was a lecture, a fresh logbook, an empty Miro board and a lot of YouTube. Very early I found a video about using the **Decorator pattern** for a card game (git-amend's *"How to use the Decorator Pattern (Card Game Example)"*). It seemed like a good line of thought. I also wrote "Adapter/Wrapper pattern, is this relevant?" in my notes, which tells you how sure I was.
 
@@ -59,6 +59,7 @@ By day two I had something running. I created a `UCardDataAsset` class in C++ wi
 
 > 📷 **Picture to add:** logbook day 2, the first `UCardDataAsset` code next to the very first Card Designer window (Card Texture, Base Value and an Effects array).
 > Suggested file: `assets/images/day02-first-data-asset.png`
+![Code example for first data asset](assets/images/day02-first-data-asset.png) ![Result when called in UE5](assets/images/day02-first-data-asset-visualized.png)
 
 The result made me feel incredibly confident about just going for it, and *that* was the red flag. What had I missed? What alternatives were left? My supervisor Mike agreed that the path probably was right, but that I should know *why* it was right by properly ruling out the others. So that's what the next week was for.
 
