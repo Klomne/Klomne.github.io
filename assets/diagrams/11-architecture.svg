@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 530" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">
+  <rect width="800" height="530" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+  <text x="24" y="36" font-size="18" font-weight="600">Designers author data, the server's turn manager runs it</text>
+
+  <rect x="16" y="54" width="768" height="120" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="32" y="72" font-size="12" font-weight="600" fill="#57606a">DESIGN TIME (editor only)</text>
+  <rect x="16" y="190" width="768" height="324" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="32" y="208" font-size="12" font-weight="600" fill="#57606a">RUNTIME (every machine; blue = server only)</text>
+
+  <g stroke="#57606a" stroke-width="1.25" fill="none">
+    <path d="M256 120H280" marker-end="url(#a)"/>
+    <path d="M520 120H544" marker-end="url(#a)"/>
+    <path d="M400 156V230" marker-end="url(#a)"/>
+    <path d="M664 156V266H522" marker-end="url(#a)"/>
+    <path d="M400 302V334" marker-end="url(#a)"/>
+    <path d="M280 370H258" marker-end="url(#a)"/>
+    <path d="M520 370H542" marker-end="url(#a)"/>
+    <path d="M400 406V430" marker-end="url(#a)"/>
+    <path d="M520 466H542" marker-end="url(#a)"/>
+    <path d="M664 430V408" marker-end="url(#a)"/>
+    <path d="M136 406V466H278" marker-end="url(#a)"/>
+  </g>
+
+  <rect x="32" y="84" width="224" height="72" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="144" y="108" text-anchor="middle" font-size="13" font-weight="600">Card Designer</text>
+  <text x="144" y="128" text-anchor="middle" fill="#57606a">EUW_CardDesigner + tool library</text>
+  <text x="144" y="146" text-anchor="middle" fill="#57606a">create, edit, save, resave</text>
+
+  <rect x="282" y="84" width="238" height="72" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="401" y="108" text-anchor="middle" font-size="13" font-weight="600">Card and item data assets</text>
+  <text x="401" y="128" text-anchor="middle" fill="#57606a">value, art, passives,</text>
+  <text x="401" y="146" text-anchor="middle" fill="#57606a">effects per trigger</text>
+
+  <rect x="546" y="84" width="224" height="72" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="658" y="108" text-anchor="middle" font-size="13" font-weight="600">Registry and decks</text>
+  <text x="658" y="128" text-anchor="middle" fill="#57606a">UCardRegistry gives CardIDs</text>
+  <text x="658" y="146" text-anchor="middle" fill="#57606a">DT_DeckPoker / Trimmed / Half</text>
+
+  <rect x="280" y="232" width="240" height="70" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="400" y="256" text-anchor="middle" font-size="13" font-weight="600">Card database</text>
+  <text x="400" y="276" text-anchor="middle" fill="#57606a">UCardDatabaseSubsystem</text>
+  <text x="400" y="294" text-anchor="middle" fill="#57606a">CardID → template</text>
+  <text x="408" y="222" fill="#57606a" font-size="12">loaded on every machine</text>
+
+  <rect x="32" y="336" width="224" height="70" rx="8" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="144" y="360" text-anchor="middle" font-size="13" font-weight="600">Effect queue</text>
+  <text x="144" y="380" text-anchor="middle" fill="#57606a">UCardEffectQueue</text>
+  <text x="144" y="398" text-anchor="middle" fill="#57606a">FIFO, can wait for a choice</text>
+
+  <rect x="282" y="336" width="238" height="70" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="401" y="360" text-anchor="middle" font-size="13" font-weight="600">Turn manager</text>
+  <text x="401" y="380" text-anchor="middle" fill="#57606a">UCardTurnManager</text>
+  <text x="401" y="398" text-anchor="middle" fill="#57606a">plays, turns, burns, choices</text>
+
+  <rect x="544" y="336" width="226" height="70" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="657" y="360" text-anchor="middle" font-size="13" font-weight="600">Rules library</text>
+  <text x="657" y="380" text-anchor="middle" fill="#57606a">UCardRulesLibrary</text>
+  <text x="657" y="398" text-anchor="middle" fill="#57606a">one place for rule questions</text>
+
+  <rect x="280" y="432" width="240" height="70" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="400" y="456" text-anchor="middle" font-size="13" font-weight="600">Game and player state</text>
+  <text x="400" y="476" text-anchor="middle" fill="#57606a">pile, hands, flags, gold</text>
+  <text x="400" y="494" text-anchor="middle" fill="#57606a">replicated as CardIDs</text>
+
+  <rect x="544" y="432" width="226" height="70" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="657" y="456" text-anchor="middle" font-size="13" font-weight="600">Clients</text>
+  <text x="657" y="476" text-anchor="middle" fill="#57606a">HUD, drag, card highlights</text>
+  <text x="657" y="494" text-anchor="middle" fill="#57606a">use the same rules library</text>
+
+  <text x="672" y="250" fill="#57606a" font-size="12">registers IDs</text>
+  <text x="408" y="324" fill="#57606a" font-size="12">looks up templates</text>
+  <text x="408" y="422" fill="#57606a" font-size="12">writes</text>
+  <text x="144" y="440" fill="#57606a" font-size="12">effects change state</text>
+</svg>

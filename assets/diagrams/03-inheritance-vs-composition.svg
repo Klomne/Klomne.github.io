@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <rect width="800" height="380" fill="#ffffff"/>
+  <text x="24" y="36" font-size="18" font-weight="600">Inheritance grows with combinations, composition with behaviours</text>
+
+  <text x="24" y="70" font-size="15" font-weight="600">Inheritance (one class per card)</text>
+  <g stroke="#57606a" stroke-width="1.25" fill="none">
+    <path d="M110 118V340"/>
+    <path d="M110 160H140"/>
+    <path d="M110 210H140"/>
+    <path d="M110 260H140"/>
+    <path d="M110 316H140"/>
+  </g>
+  <rect x="40" y="86" width="140" height="32" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="56" y="107" font-weight="600">BP_Card</text>
+  <rect x="140" y="144" width="230" height="32" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="152" y="165">BP_Card_Two: always playable</text>
+  <rect x="140" y="194" width="230" height="32" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="152" y="215">BP_Card_Five: transparent</text>
+  <rect x="140" y="244" width="230" height="32" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="152" y="265">BP_Card_Ten: playable + burn</text>
+  <rect x="140" y="296" width="230" height="40" rx="6" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+  <text x="152" y="314">BP_Card_Ten_Camo</text>
+  <text x="152" y="330" font-size="12" fill="#cf222e">copy of Ten + camouflage</text>
+  <text x="40" y="364" fill="#cf222e">N behaviours can mean up to 2ᴺ classes ("class explosion").</text>
+
+  <line x1="400" y1="60" x2="400" y2="350" stroke="#d0d7de"/>
+
+  <text x="424" y="70" font-size="15" font-weight="600">Composition (every card is a list)</text>
+  <text x="424" y="104" font-weight="600">Two</text>
+  <rect x="500" y="88" width="130" height="24" rx="12" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="565" y="105" text-anchor="middle">Always Playable</text>
+  <rect x="638" y="88" width="100" height="24" rx="12" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="688" y="105" text-anchor="middle">Play Again</text>
+
+  <text x="424" y="150" font-weight="600">Five</text>
+  <rect x="500" y="134" width="130" height="24" rx="12" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="565" y="151" text-anchor="middle">Transparent</text>
+
+  <text x="424" y="196" font-weight="600">Ten</text>
+  <rect x="500" y="180" width="130" height="24" rx="12" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="565" y="197" text-anchor="middle">Always Playable</text>
+  <rect x="638" y="180" width="100" height="24" rx="12" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="688" y="197" text-anchor="middle">Burns Pile</text>
+
+  <text x="424" y="242" font-weight="600">Ten, camo</text>
+  <rect x="500" y="226" width="130" height="24" rx="12" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="565" y="243" text-anchor="middle">Always Playable</text>
+  <rect x="638" y="226" width="100" height="24" rx="12" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="688" y="243" text-anchor="middle">Camouflage</text>
+
+  <text x="424" y="288" font-weight="600">Odd card</text>
+  <rect x="500" y="272" width="80" height="24" rx="12" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="540" y="289" text-anchor="middle">Draw 2</text>
+  <rect x="588" y="272" width="86" height="24" rx="12" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="631" y="289" text-anchor="middle">Discard 1</text>
+  <rect x="682" y="272" width="80" height="24" rx="12" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="722" y="289" text-anchor="middle">Draw 1</text>
+
+  <rect x="424" y="318" width="14" height="14" rx="3" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="444" y="330" font-size="12">passive</text>
+  <rect x="504" y="318" width="14" height="14" rx="3" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="524" y="330" font-size="12">effect (On Played)</text>
+  <text x="424" y="364" fill="#1a7f37">New combination = a new list, not a new class.</text>
+</svg>

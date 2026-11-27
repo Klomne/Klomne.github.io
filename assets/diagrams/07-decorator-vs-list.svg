@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <rect width="800" height="360" fill="#ffffff"/>
+  <text x="24" y="36" font-size="18" font-weight="600">Decorator wraps layers like an onion; I flattened it into a list</text>
+
+  <text x="24" y="70" font-size="15" font-weight="600">Decorator (where I started looking)</text>
+  <rect x="24" y="86" width="350" height="200" rx="12" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="40" y="108" font-weight="600">Always Playable</text>
+  <rect x="44" y="118" width="310" height="154" rx="10" fill="#ffffff" stroke="#9a6700"/>
+  <text x="60" y="140" font-weight="600">Burns Pile</text>
+  <rect x="64" y="150" width="270" height="108" rx="8" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="80" y="172" font-weight="600">Camouflage</text>
+  <rect x="84" y="182" width="230" height="62" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="199" y="208" text-anchor="middle" font-weight="600">Base card</text>
+  <text x="199" y="228" text-anchor="middle" font-size="12">Hearts Ten</text>
+  <text x="24" y="306" fill="#cf222e">• Every layer must forward every call it doesn't change.</text>
+  <text x="24" y="326" fill="#cf222e">• Removing the middle layer means re-wiring the nesting.</text>
+  <text x="24" y="346" fill="#cf222e">• The order is hidden in how deep something sits.</text>
+
+  <line x1="400" y1="60" x2="400" y2="340" stroke="#d0d7de"/>
+
+  <text x="424" y="70" font-size="15" font-weight="600">Flat list (what I built)</text>
+  <rect x="424" y="86" width="352" height="200" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="440" y="110" font-weight="600">Hearts Ten · Passives</text>
+  <rect x="440" y="122" width="320" height="32" rx="6" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="456" y="143">[0] Always Playable</text>
+  <rect x="440" y="162" width="320" height="32" rx="6" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="456" y="183">[1] Burns Pile</text>
+  <rect x="440" y="202" width="320" height="32" rx="6" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="456" y="223">[2] Camouflage</text>
+  <text x="440" y="266" font-size="12" fill="#57606a">+ add · drag to reorder · trash icon to remove</text>
+  <text x="424" y="306" fill="#1a7f37">• Neutral defaults: a passive only overrides what it changes.</text>
+  <text x="424" y="326" fill="#1a7f37">• Unreal's Details panel edits the list with no custom UI.</text>
+  <text x="424" y="346" fill="#1a7f37">• The order is the visible order of the list.</text>
+</svg>

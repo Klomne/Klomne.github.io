@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <rect width="800" height="400" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+  <text x="24" y="36" font-size="18" font-weight="600">Strategy: the game asks a question, the passives answer</text>
+
+  <text x="24" y="70" font-size="15" font-weight="600">In general</text>
+  <rect x="24" y="84" width="150" height="56" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="99" y="108" text-anchor="middle" font-weight="600">Caller</text>
+  <text x="99" y="126" text-anchor="middle" font-size="12">asks one question</text>
+  <g stroke="#57606a" stroke-width="1.25" fill="none">
+    <path d="M174 112H214" marker-end="url(#a)"/>
+  </g>
+  <rect x="216" y="84" width="170" height="56" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-dasharray="5 3"/>
+  <text x="301" y="108" text-anchor="middle" font-weight="600">Common interface</text>
+  <text x="301" y="126" text-anchor="middle" font-size="12">any strategy can sit here</text>
+  <g stroke="#57606a" stroke-width="1.25" fill="none">
+    <path d="M386 112H430"/>
+    <path d="M430 96V128"/>
+    <path d="M430 96H446" marker-end="url(#a)"/>
+    <path d="M430 128H446" marker-end="url(#a)"/>
+  </g>
+  <rect x="448" y="80" width="120" height="30" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="508" y="100" text-anchor="middle">Strategy A</text>
+  <rect x="448" y="114" width="120" height="30" rx="6" fill="#ffffff" stroke="#57606a"/>
+  <text x="508" y="134" text-anchor="middle">Strategy B</text>
+  <text x="588" y="104" font-size="12" fill="#57606a">The caller never checks</text>
+  <text x="588" y="120" font-size="12" fill="#57606a">which one it got.</text>
+
+  <line x1="24" y1="164" x2="776" y2="164" stroke="#d0d7de"/>
+
+  <text x="24" y="194" font-size="15" font-weight="600">In Cards and Bunkers</text>
+  <rect x="24" y="210" width="200" height="88" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="124" y="236" text-anchor="middle" font-weight="600">UCardRulesLibrary</text>
+  <text x="124" y="258" text-anchor="middle">"Can this 2 be played</text>
+  <text x="124" y="276" text-anchor="middle">on a 9?"</text>
+  <g stroke="#57606a" stroke-width="1.25" fill="none">
+    <path d="M224 254H268"/>
+    <path d="M268 226V318"/>
+    <path d="M268 226H296" marker-end="url(#a)"/>
+    <path d="M268 272H296" marker-end="url(#a)"/>
+    <path d="M268 318H296" marker-end="url(#a)"/>
+  </g>
+  <rect x="298" y="210" width="220" height="32" rx="6" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="310" y="231">Always Playable</text>
+  <text x="506" y="231" text-anchor="end" font-weight="600" fill="#1a7f37">"yes, bypass"</text>
+  <rect x="298" y="256" width="220" height="32" rx="6" fill="#ffffff" stroke="#8c959f"/>
+  <text x="310" y="277">Play Again</text>
+  <text x="506" y="277" text-anchor="end" fill="#57606a">default: "no"</text>
+  <rect x="298" y="302" width="220" height="32" rx="6" fill="#ffffff" stroke="#8c959f"/>
+  <text x="310" y="323">Camouflage</text>
+  <text x="506" y="323" text-anchor="end" fill="#57606a">default: "no"</text>
+
+  <g stroke="#57606a" stroke-width="1.25" fill="none">
+    <path d="M518 272H560" marker-end="url(#a)"/>
+  </g>
+  <rect x="562" y="236" width="214" height="72" rx="8" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="669" y="262" text-anchor="middle" font-weight="600">One "yes" is enough</text>
+  <text x="669" y="284" text-anchor="middle">The 2 may be played.</text>
+  <text x="24" y="372" font-size="12" fill="#57606a">Each passive overrides only the questions it cares about; the rest return a neutral default.</text>
+  <text x="24" y="390" font-size="12" fill="#57606a">Other questions: IsTransparent, GrantsExtraPlay, BurnsPile, ModifyDisplayValue/Texture.</text>
+</svg>

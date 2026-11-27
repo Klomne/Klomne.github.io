@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <rect width="800" height="500" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+  <text x="24" y="36" font-size="18" font-weight="600">One play, from drag to next turn</text>
+
+  <g stroke="#57606a" stroke-width="1.25" fill="none">
+    <path d="M140 124V146" marker-end="url(#a)"/>
+    <path d="M140 214V236" marker-end="url(#a)"/>
+    <path d="M140 304V326" marker-end="url(#a)"/>
+    <path d="M140 394V416" marker-end="url(#a)"/>
+    <path d="M256 370H330" marker-end="url(#a)"/>
+  </g>
+
+  <rect x="24" y="56" width="232" height="68" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="40" y="80" font-weight="600">1. The client asks</text>
+  <text x="40" y="100">Drag cards to the pile, client</text>
+  <text x="40" y="116">checks first, then sends an RPC</text>
+  <rect x="24" y="148" width="232" height="66" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="40" y="172" font-weight="600">2. The server checks</text>
+  <text x="40" y="192">Rules library says yes, or the</text>
+  <text x="40" y="208">player gets a reason back</text>
+  <rect x="24" y="238" width="232" height="66" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="40" y="262" font-weight="600">3. The top card decides</text>
+  <text x="40" y="282">Cards sorted low to high, the</text>
+  <text x="40" y="298">top one's passives count</text>
+  <rect x="24" y="328" width="232" height="66" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="40" y="352" font-weight="600">4. Effects run in order</text>
+  <text x="40" y="372">The designer's list goes into</text>
+  <text x="40" y="388">the queue (may pause)</text>
+  <rect x="24" y="418" width="232" height="66" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="40" y="442" font-weight="600">5. Burn, extra play, pass</text>
+  <text x="40" y="462">Burn check after effects, then</text>
+  <text x="40" y="478">play again or pass the turn</text>
+
+  <rect x="332" y="300" width="444" height="184" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="348" y="326" font-weight="600">Step 5 in detail</text>
+  <text x="348" y="352">• Burn: the top 4 cards share a value, or the top card has Burns Pile.</text>
+  <text x="348" y="376">• Extra play: four of a kind or a Play Again card.</text>
+  <text x="364" y="394" fill="#57606a">The extra play must follow up: same value, one higher,</text>
+  <text x="364" y="410" fill="#57606a">or an Always Playable card.</text>
+  <text x="348" y="434">• Interjected out of turn? You get a 10 s priority window.</text>
+  <text x="348" y="458">• Pass only after playing. Passing refills your hand.</text>
+
+  <rect x="332" y="56" width="444" height="222" rx="10" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="348" y="82" font-weight="600">Why step 4 is the whole point</text>
+  <text x="348" y="108">Steps 1–3 and 5 are the same for every card.</text>
+  <text x="348" y="132">Step 4 is the only place where a card's own data</text>
+  <text x="348" y="150">turns into behaviour. Everything around it exists to</text>
+  <text x="348" y="168">make that step safe: validated before, ordered during,</text>
+  <text x="348" y="186">and resolved after.</text>
+  <text x="348" y="220" fill="#57606a">A new card never needs a change in steps 1–3 or 5.</text>
+  <text x="348" y="244" fill="#57606a">A new kind of effect needs one new C++ class in step 4.</text>
+</svg>

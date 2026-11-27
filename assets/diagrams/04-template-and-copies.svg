@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <rect width="800" height="400" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+  <text x="24" y="36" font-size="18" font-weight="600">One template, many light copies (Type Object + Flyweight)</text>
+
+  <rect x="150" y="60" width="300" height="128" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="300" y="86" text-anchor="middle" font-size="15" font-weight="600">DA_HeartsTen (UCardDataAsset)</text>
+  <text x="170" y="112">Shared by every copy, loaded on every machine:</text>
+  <text x="170" y="134">• Base value 10, suit, art</text>
+  <text x="170" y="154">• Passives: Always Playable, Burns Pile, ...</text>
+  <text x="170" y="174">• Effects per trigger: On Played, On Drawn, On Stolen</text>
+
+  <g stroke="#57606a" stroke-width="1.25" fill="none">
+    <path d="M110 270V230H300V188" marker-end="url(#a)"/>
+    <path d="M300 270V188" marker-end="url(#a)"/>
+    <path d="M490 270V230H300" />
+  </g>
+  <text x="310" y="222" font-size="12" fill="#57606a">points to by CardID</text>
+
+  <rect x="24" y="270" width="172" height="96" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="40" y="294" font-weight="600">Copy in Player 1's hand</text>
+  <text x="40" y="316" font-family="Consolas, Menlo, monospace" font-size="12">CardID   1009</text>
+  <text x="40" y="334" font-family="Consolas, Menlo, monospace" font-size="12">Instance 17</text>
+  <text x="40" y="352" font-family="Consolas, Menlo, monospace" font-size="12">Value    10</text>
+
+  <rect x="214" y="270" width="172" height="96" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="230" y="294" font-weight="600">Copy in Player 3's deck</text>
+  <text x="230" y="316" font-family="Consolas, Menlo, monospace" font-size="12">CardID   1009</text>
+  <text x="230" y="334" font-family="Consolas, Menlo, monospace" font-size="12">Instance 52</text>
+  <text x="230" y="352" font-family="Consolas, Menlo, monospace" font-size="12">Value    10</text>
+
+  <rect x="404" y="270" width="172" height="96" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="420" y="294" font-weight="600">Upgraded copy</text>
+  <text x="420" y="316" font-family="Consolas, Menlo, monospace" font-size="12">CardID   1009</text>
+  <text x="420" y="334" font-family="Consolas, Menlo, monospace" font-size="12">Instance 88</text>
+  <text x="420" y="352" font-family="Consolas, Menlo, monospace" font-size="12" fill="#0969da">Value    12</text>
+
+  <text x="24" y="388" font-size="12" fill="#57606a">FNetworkedCard: the small per-copy struct that moves between hand, deck and pile.</text>
+
+  <rect x="604" y="60" width="172" height="306" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="620" y="86" font-weight="600">On the network</text>
+  <text x="620" y="112">Only the copy's numbers</text>
+  <text x="620" y="130">travel, never the card</text>
+  <text x="620" y="148">definition.</text>
+  <text x="620" y="182">Every machine already</text>
+  <text x="620" y="200">has the template on disk,</text>
+  <text x="620" y="218">so "1009" is enough to</text>
+  <text x="620" y="236">know it's a Hearts Ten.</text>
+  <text x="620" y="272" fill="#cf222e">The rule that comes</text>
+  <text x="620" y="290" fill="#cf222e">with it: templates must</text>
+  <text x="620" y="308" fill="#cf222e">never store per-copy</text>
+  <text x="620" y="326" fill="#cf222e">state, or every copy</text>
+  <text x="620" y="344" fill="#cf222e">shares it.</text>
+</svg>

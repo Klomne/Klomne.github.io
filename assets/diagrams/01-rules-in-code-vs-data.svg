@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">
+  <rect width="800" height="350" fill="#ffffff"/>
+  <text x="24" y="36" font-size="18" font-weight="600">From rules in code to rules on the card</text>
+
+  <rect x="24" y="60" width="360" height="266" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+  <text x="44" y="90" font-weight="600">Before: the game knew the special ranks</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="13" xml:space="preserve">
+    <text x="44" y="126">switch (Card.Rank)</text>
+    <text x="44" y="146">{</text>
+    <text x="44" y="166">    case 2:  ResetPile();         break;</text>
+    <text x="44" y="186">    case 5:  KeepPreviousValue(); break;</text>
+    <text x="44" y="206">    case 10: FlipPile();          break;</text>
+    <text x="44" y="226">}</text>
+  </g>
+  <text x="44" y="272" fill="#57606a">Every new rule means editing this switch.</text>
+  <text x="44" y="294" fill="#57606a">One central "god function" that everyone touches.</text>
+
+  <rect x="416" y="60" width="360" height="266" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="436" y="90" font-weight="600">After: the card carries its own rules</text>
+  <rect x="436" y="108" width="140" height="180" rx="8" fill="#ffffff" stroke="#57606a"/>
+  <text x="456" y="140" font-size="26" font-weight="600" fill="#cf222e">10 ♥</text>
+  <text x="506" y="214" font-size="44" text-anchor="middle" fill="#cf222e">♥</text>
+  <text x="506" y="258" text-anchor="middle" font-size="13">Hearts Ten</text>
+  <text x="506" y="276" text-anchor="middle" font-size="12" fill="#57606a">CardID 1009</text>
+
+  <text x="596" y="124" font-weight="600">Passives</text>
+  <rect x="596" y="134" width="160" height="26" rx="6" fill="#ffffff" stroke="#1a7f37"/>
+  <text x="608" y="152">Always Playable</text>
+  <rect x="596" y="166" width="160" height="26" rx="6" fill="#ffffff" stroke="#1a7f37"/>
+  <text x="608" y="184">Burns Pile</text>
+  <rect x="596" y="198" width="160" height="26" rx="6" fill="#ffffff" stroke="#1a7f37"/>
+  <text x="608" y="216">Play Again</text>
+  <text x="596" y="250" font-weight="600">On Played effects</text>
+  <rect x="596" y="260" width="160" height="26" rx="6" fill="#ffffff" stroke="#8c959f" stroke-dasharray="4 3"/>
+  <text x="608" y="278" fill="#57606a">(none needed)</text>
+  <text x="436" y="312" fill="#57606a">The code no longer knows about tens. It only asks the card.</text>
+</svg>
