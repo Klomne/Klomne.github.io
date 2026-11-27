@@ -29,7 +29,7 @@
   <text x="424" y="130">code-made blocks.</text>
   <text x="424" y="166">A card lists its passives</text>
   <text x="424" y="182">and effects.</text>
-  <text x="424" y="236" font-weight="600" fill="#0969da">Cards and Bunkers</text>
+  <text x="424" y="236" font-weight="600" fill="#0969da">Card Caboose</text>
   <text x="424" y="252" fill="#0969da">lives here.</text>
 
   <rect x="600" y="60" width="176" height="196" rx="10" fill="#ffffff" stroke="#8c959f"/>

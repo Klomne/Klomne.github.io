@@ -8,7 +8,7 @@ title: How are design tools made in digital card games?
 
 <div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
   <img src="assets/images/game-title.png"
-       alt="Code example for first data asset"
+       alt="Card Caboose title image"
        style="width: 90%; height: auto; object-fit: contain;">
 </div>
 
@@ -27,7 +27,7 @@ What I really wanted to dig into was card games specifically, because I had a ha
 
 So I set myself two goals. The first was to research how we can save time when developing card games. The second was to build an environment where I could test how such tools actually hold up over time, not just in a demo.
 
-That environment is **Card Caboose**, the multiplayer card game my team is making in Unreal Engine 5. It's in the same family as the Swedish game *Skitgubbe*: you play cards onto a shared pile and have to beat its value, four of the same value burns the pile, and you can steal cards from each other. The first player out of cards wins the round. My teammate Magnus built most of the game loop and networking. My part was the card system, and the tool designer used to make cards.
+That environment is **Card Caboose**, the multiplayer card game my team is making in Unreal Engine 5. It's in the same family as the Swedish game *Skitgubbe*: you play cards onto a shared pile and have to beat its value, four of the same value burns the pile, and you can steal cards from each other. The first player out of cards wins the round. My teammate Magnus built most of the game loop and networking. My part was the card system, and the tool designers use to make cards.
 
 Who is this for? Programmers about to build their first editor tool, designers who want to know how a card becomes data, and anyone who's ever wondered why "just add one more card" is never *just* one more card. I'll show the patterns I used with diagrams, real code from the project, and the days things went wrong. A few of those days had tears in them.
 
@@ -67,10 +67,12 @@ By day two I had something running. I created a `UCardDataAsset` class in C++ wi
        style="width: 50%; height: auto; object-fit: contain;">
 
   <img src="assets/images/day02-first-data-asset-visualized.png"
-       alt="Result when called in UE5"
+       alt="The first Card Designer window in the Unreal editor"
        style="width: 50%; height: auto; object-fit: contain;">
 
 </div>
+
+*Figure 1. Day two: the first `UCardDataAsset` in C++ (left) and how it showed up in the editor (right).*
 
 The result made me feel incredibly confident about just going for it, and *that* was the red flag. What had I missed? What alternatives were left? My supervisor Mike agreed that the path probably was right, but that I should know *why* it was right by properly ruling out the others. So that's what the next week was for.
 
@@ -103,13 +105,15 @@ To judge them I wrote down the pressures the system was under:
 | **Growth** | New behaviours must be addable without rewriting old ones, or old cards. |
 | **Per-copy state** | Two 5 of Hearts can differ in a match (one being upgraded or modified). |
 | **Networking** | Four machines must agree on what happened, with small and trustworthy messages. |
-| **Shipping** | Editor tooling must is never meant to end up in the packaged game, only serve as an editor tool. |
+| **Shipping** | Editor tooling must never end up in the packaged game. It only serves as an editor tool. |
 
 On the tenth day I had gotten to a conclusion, the focus would be a data-driven structure, leaning on the Strategy pattern. In my own journal I wrote "I THINK" in capitals, because at some point you can only speculate for so long before you need practical examples. Spoiler: it ended up as a *mix* of patterns, and one of them wasn't Strategy at all.
 
 ### "Data-driven" is a scale, not a yes/no
 
-![The data-driven scale from hard-coded to scripted, with Cards and Bunkers at level 2](assets/diagrams/02-data-driven-spectrum.svg)
+![The data-driven scale from hard-coded to scripted, with Card Caboose at level 2](assets/diagrams/02-data-driven-spectrum.svg)
+
+*Figure 2. The data-driven scale, from rules in code to rules in data.*
 
 This picture was the first thing that made the choice feel solid. At **level 1** (just numbers in a table) you can't express "always playable". At **level 3** (a scripting language inside each card) you're suddenly building an interpreter, a debugger and an editor, and designers can script infinite loops. **Level 2** is the sweet spot. Programmers build small, tested blocks, and designers pick and order them.
 
@@ -121,6 +125,8 @@ The "obvious" object-oriented way to make cards is a class per card: `BP_Card_Tw
 
 ![Inheritance tree with a duplicated class next to cards built as lists of passives and effects](assets/diagrams/03-inheritance-vs-composition.svg)
 
+*Figure 3. One class per card (left) versus cards built as lists of passives and effects (right).*
+
 With inheritance, every new *combination* needs a new class, and shared logic gets copied between siblings. Programmers call this a **class explosion**. With composition, the number of classes grows with the number of *behaviours*, not the number of combinations. A card is just a different list.
 
 An important thing I learned here: I didn't throw away object-oriented programming, I **moved the polymorphism one level down**. The card itself isn't polymorphic. Its *parts* are. Inheritance and virtual functions are still there, inside the passive and effect classes.
@@ -128,6 +134,8 @@ An important thing I learned here: I didn't throw away object-oriented programmi
 ### One template, many copies
 
 ![A single card data asset shared by several lightweight card copies, with only IDs sent over the network](assets/diagrams/04-template-and-copies.svg)
+
+*Figure 4. One shared template, many light copies, and only IDs on the network.*
 
 A `UCardDataAsset` describes what a Hearts Ten *is*. This is the **Type Object** pattern: the "type" of a card is data, not a class. The copies moving around in a match are tiny `FNetworkedCard` structs holding a `CardID`, a unique instance ID, an owner and the current value. That's the **Flyweight** pattern: share the heavy, unchanging part and keep the per-copy part small.
 
@@ -138,6 +146,8 @@ The cost is discipline. If someone stores "times played" inside the shared templ
 ### Passives are strategies: the game asks, the card answers
 
 ![The rules library asks a question and several passives answer, one yes is enough](assets/diagrams/05-strategy-passives.svg)
+
+*Figure 5. The Strategy pattern in general (top) and as passives in Card Caboose (bottom).*
 
 Some card abilities don't *do* anything. They change how a rule answers. "This card can always be played." "The pile sees through this card." "Play again after this one." Those are **passives**, and they're the Strategy pattern: a family of interchangeable answers behind one common set of questions.
 
@@ -175,6 +185,8 @@ This is where my "I THINK" came back to bite me. I'd been calling the whole effe
 
 ![Command pattern in general, and a card's On Played list of effect objects](assets/diagrams/06-command-effects.svg)
 
+*Figure 6. The Command pattern in general (top) and as a card's On Played list (bottom).*
+
 A Command is an action turned into an object. It holds everything the action needs, including its settings, and exposes a single `Execute`. Here's a real one from the project:
 
 ```cpp
@@ -203,6 +215,8 @@ The video that started it all deserves an answer. A Decorator wraps an object in
 
 ![Nested decorator layers next to a flat list of passives](assets/diagrams/07-decorator-vs-list.svg)
 
+*Figure 7. Decorator layers (left) versus the flat passive list I built (right).*
+
 It's powerful, but in an editor it's painful. Every layer has to forward every call it doesn't change. Removing the middle layer means re-wiring the nesting. And the order is hidden in how deep something sits. A flat list gives designers the same "layered modification" with one click to add, remove or reorder. The Decorator *idea* lives on: each passive can tweak what the previous one decided. The *structure* didn't make it.
 
 ### Why not events everywhere?
@@ -213,17 +227,19 @@ I also looked at Unreal's **Gameplay Ability System**. It's powerful and battle-
 
 ### The verdict
 
+Each candidate rated against what the tool needed: **Good**, **Partly** or **Poor**.
+
 | Requirement | Class per card | Flags + switch | Decorator chain | Event bus | **Passive + effect lists** |
 |---|---|---|---|---|---|
-| Designers build cards without code | ❌ | ⚠️ | ⚠️ | ⚠️ | ✅ |
-| Combine behaviours freely | ❌ | ⚠️ | ✅ | ✅ | ✅ |
-| Explicit, visible order | ⚠️ | ⚠️ | ❌ | ❌ | ✅ |
-| Can answer questions | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Add behaviours without touching old code | ⚠️ | ❌ | ✅ | ✅ | ✅ |
-| Easy to edit in the Details panel | ❌ | ✅ | ❌ | ⚠️ | ✅ |
-| Easy to debug | ✅ | ✅ | ⚠️ | ❌ | ⚠️ |
+| Designers build cards without code | Poor | Partly | Partly | Partly | **Good** |
+| Combine behaviours freely | Poor | Partly | Good | Good | **Good** |
+| Explicit, visible order | Partly | Partly | Poor | Poor | **Good** |
+| Can answer questions | Good | Good | Good | Poor | **Good** |
+| Add behaviours without touching old code | Partly | Poor | Good | Good | **Good** |
+| Easy to edit in the Details panel | Poor | Good | Poor | Partly | **Good** |
+| Easy to debug | Good | Good | Partly | Poor | **Partly** |
 
-The ⚠️ on debugging is an honest cost. When behaviour is spread over many small classes, "where does this card's behaviour come from?" takes one more step to answer. The tool and good tooltips are how I pay for that.
+The "Partly" on debugging is an honest cost. When behaviour is spread over many small classes, "where does this card's behaviour come from?" takes one more step to answer. The tool and good tooltips are how I pay for that.
 
 ---
 
@@ -231,7 +247,9 @@ The ⚠️ on debugging is an honest cost. When behaviour is spread over many sm
 
 This is the process part: how the building blocks came together, and what each week taught me.
 
-![Project timeline from week 42 to week 48](assets/diagrams/12-project-timeline.svg)
+![Project timeline from week 1 to week 7](assets/diagrams/12-project-timeline.svg)
+
+*Figure 8. The seven project weeks, based on my daily logbook.*
 
 ### Week 3: building the Card Designer
 
@@ -244,29 +262,31 @@ By the end of the week the tool could create, save, edit and load cards, and kee
 - **Resave All Cards.** When a class or property is renamed, every card asset can be updated in one go instead of by hand. Mass editing was literally one of my research goals.
 - **A registry grid.** Every card as a thumbnail with its ID, so you never have to leave the tool to find one.
 
-**The validity lamps**
 <div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
 
   <img src="assets/images/id-implematation-available-lamp.png"
-       alt="Code example for first data asset"
+       alt="Green ID lamp: the ID is available"
        style="width: 30%; height: auto; object-fit: contain;">
-       
+
   <img src="assets/images/id-implematation-invalid-lamp.png"
-       alt="Code example for first data asset"
+       alt="Red ID lamp: the ID is invalid"
        style="width: 30%; height: auto; object-fit: contain;">
-       
+
   <img src="assets/images/id-implematation-unavailable-lamp.png"
-       alt="Code example for first data asset"
+       alt="Yellow ID lamp: the ID is taken"
        style="width: 30%; height: auto; object-fit: contain;">
 </div>
 
-**The old tool in action**
+*Figure 9. The ID status lamps: available, invalid and taken.*
+
 <div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
 
   <img src="assets/gifs/toolrecordingsmall.gif"
-       alt="Code example for first data asset"
+       alt="An early version of the Card Designer in use"
        style="width: 80%; height: auto; object-fit: contain;">
 </div>
+
+*Figure 10. An early version of the Card Designer in action.*
 
 One rule I made early and never broke: **the `DATA` folder is holy.** The tool only works inside `Game/DATA` and `Game/DATA/Cards`. If something there is moved or renamed by hand, the tool stops working. I kept the editor code in its own module too, so editor tooling can never leak into the shipped game. The game module doesn't even know the tool exists.
 
@@ -276,32 +296,38 @@ I used my own tool to create all the cards the base game needed. That was the fi
 
 <div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
   <img src="assets/images/datatable-example-variants.png"
-       alt="Code example for first data asset"
+       alt="The three deck Data Table assets"
        style="width: 30%; height: auto; object-fit: contain;">
 </div>
 
 <div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
-       
+
   <img src="assets/images/datatable-example-inside.png"
-       alt="Code example for first data asset"
+       alt="The rows inside a deck Data Table"
        style="width: 60%; height: auto; object-fit: contain;">
 </div>
+
+*Figure 11. The three starter decks as Data Tables, and the rows inside one of them.*
 
 Then came Saturday. I spent half the day trying to wire everything into Magnus's game loop at once. I drowned in my code and theirs, everything broke, and there were a few tears. After debugging for a while I reverted the whole project to Friday's version.
 
 **Lesson:** integrate in small steps, and review before implementing. From then on every change was planned, reviewed and tested one step at a time. That rule shaped the rest of the project more than any pattern did.
 
-### Week 46: the day the cards took over
+### Week 5: the day the cards took over
 
 On Monday I started over, read through all the code again, and on **Tuesday, November 10th** it worked. The game now listened to the passives on the cards. We separated all logic from the hard-coding, so the gameplay events became functions that get called based on the list of objects on each card.
 
 ![Before and after: a switch on card rank in code versus a Hearts Ten that carries its own passives](assets/diagrams/01-rules-in-code-vs-data.svg)
+
+*Figure 12. Before: the code knew the special ranks. After: the card carries its own rules.*
 
 The Hearts Ten, for example, now simply has **Always Playable**, **Burns Pile** and **Play Again** on it, and the game reads and runs them. Soon after, we deleted the old hard-coded rules completely. That felt scary, and it was the most important step of all. As long as the old code existed, the tool was a suggestion. Without it, **the tool is the only way to make a card special.**
 
 The next problem was order. What happens when you draw two cards that both have On Drawn effects, while another effect is still running? So I built what my logbook calls the "queue master":
 
 ![The effect queue runs effects one at a time, can pause for a player choice, and stops after 200 effects](assets/diagrams/08-effect-queue.svg)
+
+*Figure 13. The effect queue: one effect at a time, with a pause for player choices.*
 
 ```cpp
 while (Pending.Num() > 0)
@@ -329,7 +355,7 @@ The queue runs effects first-in-first-out, one at a time, on the server. An effe
 
 > **In plain words:** the queue is a to-do list for card effects. It does one thing at a time, can wait for you to make a choice, and gives up if the list never ends.
 
-### Week 5: rules, rules, rules
+### Week 6: rules, rules, rules
 
 With the core in place, the rest of the game's rules went in one reviewed step at a time:
 
@@ -344,9 +370,13 @@ Here's how it all fits together:
 
 ![Architecture: design-time tool and assets on top, runtime database, turn manager, rules library, queue and state below](assets/diagrams/11-architecture.svg)
 
+*Figure 14. The architecture: the design-time tool on top, the runtime systems below.*
+
 The piece I'm happiest with is the **rules library** (`UCardRulesLibrary`). Every "may this happen?" question goes through it: can this be played, can I pass, can I pick up the pile, is this a forbidden last card? The server uses it to accept or reject requests, and the clients use *the same functions* to highlight playable cards. When a move is rejected, the library also returns a readable reason, which the HUD shows to the player.
 
 ![Client asks, server validates and runs effects, state is replicated to every client](assets/diagrams/09-server-authority.svg)
+
+*Figure 15. Clients ask, the server decides, and every client sees the result.*
 
 The game is **server-authoritative**. Clients only send *intent* ("I want to play instance 17"), and the server decides. That gives us three things for the price of one: four machines can't disagree, a modified client can't play an illegal card, and the server decides who gets to see what (your hand stays hidden).
 
@@ -354,17 +384,21 @@ And this is the whole life of a single play:
 
 ![One play from drag to next turn, in five steps](assets/diagrams/10-a-play-step-by-step.svg)
 
+*Figure 16. One play, from dragging a card to the next turn.*
+
 Even the "you can't end on a special card" rule is defined through data. A special card is simply one that has passives. Designers decide what counts as special without needing to know that the rule exists.
 
-### Week 48: the debug menu and the burn that wouldn't burn
+### Week 7: the debug menu and the burn that wouldn't burn
 
 To test a card you used to have to play until it showed up, which is slow and random. So I built an in-game **debug menu** (open it with `DebugMenu` in the console). It can give cards, set your hand, set the pile, trigger a card's effects directly, give items and gold, take over the turn and skip to the next phase. A designer can set up an exact situation in seconds. It's compiled out of shipping builds.
 
 <div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
   <img src="assets/images/debugmenu-ingame.png"
-       alt="Code example for first data asset"
+       alt="The debug menu open in-game"
        style="width: 60%; height: auto; object-fit: contain;">
 </div>
+
+*Figure 17. The in-game debug menu.*
 
 During playtests one bug drove me up the wall: playing 3, 4, 4, 4, 4 didn't burn the pile, even though four of a kind should. I added logging to the server and found that the play never reached it at all. It was a Blueprint/merge issue, not the rules. After that was sorted out it just... worked.
 
@@ -426,19 +460,21 @@ Here's what the finished system gives a designer:
 
 Play it as a 6 onto a pile of 2, 3, 4 and 5, and the pile flips into 6, 5, 4, 3, 2. Then the *new* top card's On Played effects run. The designer never scripted that chain. It falls out of two simple blocks working together, and that's the whole point of the system.
 
-**The creation of above example**
 <div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
   <img src="assets/gifs/ToolExampleCreation.gif"
-       alt="Code example for first data asset"
+       alt="Creating the example card in the Card Designer"
        style="width: 80%; height: auto; object-fit: contain;">
 </div>
 
-**The whole tool**
+*Figure 18. Creating the example card above in the Card Designer.*
+
 <div style="display: flex; flex-wrap: nowrap; gap: 20px; align-items: flex-start;">
   <img src="assets/images/the-final-tool-look.png"
-       alt="Code example for first data asset"
+       alt="The finished Card Designer"
        style="width: 80%; height: auto; object-fit: contain;">
 </div>
+
+*Figure 19. The finished Card Designer.*
 
 ---
 

@@ -21,7 +21,7 @@
 
   <line x1="24" y1="164" x2="776" y2="164" stroke="#d0d7de"/>
 
-  <text x="24" y="194" font-size="15" font-weight="600">In Cards and Bunkers: a card's On Played list</text>
+  <text x="24" y="194" font-size="15" font-weight="600">In Card Caboose: a card's On Played list</text>
   <rect x="24" y="210" width="230" height="84" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
   <text x="40" y="234" font-weight="600">[0] Draw Cards</text>
   <text x="40" y="256">Subject: User</text>

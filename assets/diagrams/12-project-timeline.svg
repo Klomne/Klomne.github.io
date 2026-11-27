@@ -7,7 +7,7 @@
 
   <g>
     <circle cx="76" cy="96" r="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
-    <text x="76" y="82" text-anchor="middle" font-size="13" font-weight="600">W42</text>
+    <text x="76" y="82" text-anchor="middle" font-size="13" font-weight="600">Week 1</text>
     <rect x="24" y="112" width="104" height="212" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
     <text x="32" y="132" font-weight="600">Research</text>
     <text x="32" y="152">Lecture, Miro,</text>
@@ -22,7 +22,7 @@
   </g>
   <g>
     <circle cx="183" cy="96" r="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
-    <text x="183" y="82" text-anchor="middle" font-size="13" font-weight="600">W43</text>
+    <text x="183" y="82" text-anchor="middle" font-size="13" font-weight="600">Week 2</text>
     <rect x="131" y="112" width="104" height="212" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
     <text x="139" y="132" font-weight="600">Options</text>
     <text x="139" y="152">nanDECK, Squib</text>
@@ -38,7 +38,7 @@
   </g>
   <g>
     <circle cx="290" cy="96" r="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
-    <text x="290" y="82" text-anchor="middle" font-size="13" font-weight="600">W44</text>
+    <text x="290" y="82" text-anchor="middle" font-size="13" font-weight="600">Week 3</text>
     <rect x="238" y="112" width="104" height="212" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
     <text x="246" y="132" font-weight="600">The tool</text>
     <text x="246" y="152">Passives and</text>
@@ -53,7 +53,7 @@
   </g>
   <g>
     <circle cx="397" cy="96" r="6" fill="#ffffff" stroke="#cf222e" stroke-width="1.5"/>
-    <text x="397" y="82" text-anchor="middle" font-size="13" font-weight="600">W45</text>
+    <text x="397" y="82" text-anchor="middle" font-size="13" font-weight="600">Week 4</text>
     <rect x="345" y="112" width="104" height="212" rx="8" fill="#ffebe9" stroke="#cf222e"/>
     <text x="353" y="132" font-weight="600">Content</text>
     <text x="353" y="152">All base cards</text>
@@ -68,7 +68,7 @@
   </g>
   <g>
     <circle cx="504" cy="96" r="7" fill="#0969da"/>
-    <text x="504" y="82" text-anchor="middle" font-size="13" font-weight="600">W46</text>
+    <text x="504" y="82" text-anchor="middle" font-size="13" font-weight="600">Week 5</text>
     <rect x="452" y="112" width="104" height="212" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
     <text x="460" y="132" font-weight="600">Integration</text>
     <text x="460" y="152">Restart, reread</text>
@@ -82,7 +82,7 @@
   </g>
   <g>
     <circle cx="611" cy="96" r="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
-    <text x="611" y="82" text-anchor="middle" font-size="13" font-weight="600">W47</text>
+    <text x="611" y="82" text-anchor="middle" font-size="13" font-weight="600">Week 6</text>
     <rect x="559" y="112" width="104" height="212" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
     <text x="567" y="132" font-weight="600">Rules</text>
     <text x="567" y="152">On Drawn and</text>
@@ -96,7 +96,7 @@
   </g>
   <g>
     <circle cx="718" cy="96" r="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
-    <text x="718" y="82" text-anchor="middle" font-size="13" font-weight="600">W48</text>
+    <text x="718" y="82" text-anchor="middle" font-size="13" font-weight="600">Week 7</text>
     <rect x="666" y="112" width="110" height="212" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
     <text x="674" y="132" font-weight="600">Testing</text>
     <text x="674" y="152">In-game debug</text>
@@ -107,5 +107,5 @@
     <text x="674" y="240">bug fixes,</text>
     <text x="674" y="256">cleanup.</text>
   </g>
-  <text x="24" y="352" font-size="12" fill="#57606a">W = week number. The shop and items are planned for after the thesis period.</text>
+  <text x="24" y="352" font-size="12" fill="#57606a">Week 1 started on October 12. The shop and items are planned for after the thesis period.</text>
 </svg>
