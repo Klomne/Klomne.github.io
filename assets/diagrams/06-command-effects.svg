@@ -38,8 +38,7 @@
     <path d="M254 252H283" marker-end="url(#a)"/>
     <path d="M515 252H544" marker-end="url(#a)"/>
   </g>
-  <text x="24" y="326">Each box is a UCardEffect object with</text>
-  <text x="264" y="326" font-family="Consolas, Menlo, monospace" font-size="12">Execute(const FCardEffectContext&amp;)</text>
+  <text x="24" y="326">Each box is a UCardEffect object with <tspan font-family="Consolas, Menlo, monospace" font-size="12">Execute(const FCardEffectContext&amp;)</tspan></text>
   <text x="24" y="348">The designer sets the numbers in the Details panel and drags entries to change the order.</text>
   <text x="24" y="370" fill="#57606a">Order in the list = order of execution. The same effect can appear twice with different settings.</text>
 </svg>

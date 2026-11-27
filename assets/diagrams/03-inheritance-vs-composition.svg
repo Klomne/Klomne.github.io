@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
-  <rect width="800" height="380" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <rect width="800" height="392" fill="#ffffff"/>
   <text x="24" y="36" font-size="18" font-weight="600">Inheritance grows with combinations, composition with behaviours</text>
 
   <text x="24" y="70" font-size="15" font-weight="600">Inheritance (one class per card)</text>
@@ -21,7 +21,8 @@
   <rect x="140" y="296" width="230" height="40" rx="6" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
   <text x="152" y="314">BP_Card_Ten_Camo</text>
   <text x="152" y="330" font-size="12" fill="#cf222e">copy of Ten + camouflage</text>
-  <text x="40" y="364" fill="#cf222e">N behaviours can mean up to 2ᴺ classes ("class explosion").</text>
+  <text x="40" y="358" fill="#cf222e">N behaviours can mean up to 2ᴺ classes,</text>
+  <text x="40" y="376" fill="#cf222e">a "class explosion".</text>
 
   <line x1="400" y1="60" x2="400" y2="350" stroke="#d0d7de"/>
 

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
-  <rect width="800" height="420" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 444" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <rect width="800" height="444" fill="#ffffff"/>
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
   <text x="24" y="36" font-size="18" font-weight="600">The effect queue runs one effect at a time and can pause for a player</text>
 
@@ -46,6 +46,7 @@
   <text x="286" y="186" font-size="12" fill="#57606a" text-anchor="end">next one</text>
   <text x="412" y="270" font-size="12" fill="#57606a">nothing left</text>
 
-  <rect x="24" y="378" width="752" height="30" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
-  <text x="40" y="398" font-size="12">Safety net: after 200 effects in one resolution the queue stops and logs an error, so two cards that trigger each other can't freeze the server.</text>
+  <rect x="24" y="378" width="752" height="50" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="40" y="398" font-size="12">Safety net: after 200 effects in one resolution the queue stops and logs an error,</text>
+  <text x="40" y="416" font-size="12">so two cards that keep triggering each other can't freeze the server.</text>
 </svg>

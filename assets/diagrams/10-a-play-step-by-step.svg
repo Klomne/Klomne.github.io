@@ -34,12 +34,13 @@
 
   <rect x="332" y="300" width="444" height="184" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
   <text x="348" y="326" font-weight="600">Step 5 in detail</text>
-  <text x="348" y="352">• Burn: the top 4 cards share a value, or the top card has Burns Pile.</text>
-  <text x="348" y="376">• Extra play: four of a kind or a Play Again card.</text>
-  <text x="364" y="394" fill="#57606a">The extra play must follow up: same value, one higher,</text>
-  <text x="364" y="410" fill="#57606a">or an Always Playable card.</text>
-  <text x="348" y="434">• Interjected out of turn? You get a 10 s priority window.</text>
-  <text x="348" y="458">• Pass only after playing. Passing refills your hand.</text>
+  <text x="348" y="350">• Burn: the top 4 cards share a value,</text>
+  <text x="360" y="366">or the top card has Burns Pile.</text>
+  <text x="348" y="388">• Extra play: four of a kind or Play Again.</text>
+  <text x="360" y="404" fill="#57606a">It must follow up: same value, one higher,</text>
+  <text x="360" y="420" fill="#57606a">or an Always Playable card.</text>
+  <text x="348" y="442">• Interjected? You get a 10 s priority window.</text>
+  <text x="348" y="464">• Pass only after playing. Passing refills your hand.</text>
 
   <rect x="332" y="56" width="444" height="222" rx="10" fill="#fff8c5" stroke="#9a6700"/>
   <text x="348" y="82" font-weight="600">Why step 4 is the whole point</text>

@@ -12,9 +12,9 @@
   <rect x="84" y="182" width="230" height="62" rx="6" fill="#ffffff" stroke="#57606a"/>
   <text x="199" y="208" text-anchor="middle" font-weight="600">Base card</text>
   <text x="199" y="228" text-anchor="middle" font-size="12">Hearts Ten</text>
-  <text x="24" y="306" fill="#cf222e">• Every layer must forward every call it doesn't change.</text>
-  <text x="24" y="326" fill="#cf222e">• Removing the middle layer means re-wiring the nesting.</text>
-  <text x="24" y="346" fill="#cf222e">• The order is hidden in how deep something sits.</text>
+  <text x="24" y="306" fill="#cf222e">• Every layer forwards calls it doesn't change.</text>
+  <text x="24" y="326" fill="#cf222e">• Removing a middle layer means re-wiring.</text>
+  <text x="24" y="346" fill="#cf222e">• The order hides in how deep things sit.</text>
 
   <line x1="400" y1="60" x2="400" y2="340" stroke="#d0d7de"/>
 
@@ -28,7 +28,7 @@
   <rect x="440" y="202" width="320" height="32" rx="6" fill="#ddf4ff" stroke="#0969da"/>
   <text x="456" y="223">[2] Camouflage</text>
   <text x="440" y="266" font-size="12" fill="#57606a">+ add · drag to reorder · trash icon to remove</text>
-  <text x="424" y="306" fill="#1a7f37">• Neutral defaults: a passive only overrides what it changes.</text>
-  <text x="424" y="326" fill="#1a7f37">• Unreal's Details panel edits the list with no custom UI.</text>
-  <text x="424" y="346" fill="#1a7f37">• The order is the visible order of the list.</text>
+  <text x="424" y="306" fill="#1a7f37">• A passive only overrides what it changes.</text>
+  <text x="424" y="326" fill="#1a7f37">• The Details panel edits it, no custom UI.</text>
+  <text x="424" y="346" fill="#1a7f37">• The order is the visible list order.</text>
 </svg>

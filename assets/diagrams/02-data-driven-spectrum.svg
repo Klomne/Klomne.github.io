@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
-  <rect width="800" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 326" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <rect width="800" height="326" fill="#ffffff"/>
   <text x="24" y="36" font-size="18" font-weight="600">"Data-driven" is a scale, and level 2 was the sweet spot</text>
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
-  <line x1="24" y1="272" x2="772" y2="272" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
-  <text x="24" y="292" font-size="12" fill="#57606a">more logic in code</text>
-  <text x="772" y="292" font-size="12" fill="#57606a" text-anchor="end">more logic in data</text>
+  <line x1="24" y1="296" x2="772" y2="296" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="24" y="316" font-size="12" fill="#57606a">more logic in code</text>
+  <text x="772" y="316" font-size="12" fill="#57606a" text-anchor="end">more logic in data</text>
 
-  <rect x="24" y="60" width="176" height="196" rx="10" fill="#ffffff" stroke="#8c959f"/>
+  <rect x="24" y="60" width="176" height="216" rx="10" fill="#ffffff" stroke="#8c959f"/>
   <text x="40" y="88" font-size="15" font-weight="600">0. Hard-coded</text>
   <text x="40" y="114">Everything lives in code.</text>
   <text x="40" y="150" font-family="Consolas, Menlo, monospace" font-size="12">if (Rank == 10)</text>
-  <text x="40" y="168" font-family="Consolas, Menlo, monospace" font-size="12">    FlipPile();</text>
+  <text x="40" y="168" font-family="Consolas, Menlo, monospace" font-size="12" xml:space="preserve">    FlipPile();</text>
   <text x="40" y="236" fill="#57606a">Fast to start, painful</text>
   <text x="40" y="252" fill="#57606a">to grow.</text>
 
-  <rect x="216" y="60" width="176" height="196" rx="10" fill="#ffffff" stroke="#8c959f"/>
+  <rect x="216" y="60" width="176" height="216" rx="10" fill="#ffffff" stroke="#8c959f"/>
   <text x="232" y="88" font-size="15" font-weight="600">1. Configured</text>
   <text x="232" y="114">Code is fixed, data</text>
   <text x="232" y="130">supplies numbers.</text>
@@ -23,16 +23,16 @@
   <text x="232" y="236" fill="#57606a">Can't say "always</text>
   <text x="232" y="252" fill="#57606a">playable".</text>
 
-  <rect x="408" y="60" width="176" height="196" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <rect x="408" y="60" width="176" height="216" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
   <text x="424" y="88" font-size="15" font-weight="600">2. Composed</text>
   <text x="424" y="114">Data picks and orders</text>
   <text x="424" y="130">code-made blocks.</text>
-  <text x="424" y="166">A card lists its passives</text>
-  <text x="424" y="182">and effects.</text>
+  <text x="424" y="166">A card lists its</text>
+  <text x="424" y="182">passives and effects.</text>
   <text x="424" y="236" font-weight="600" fill="#0969da">Card Caboose</text>
   <text x="424" y="252" fill="#0969da">lives here.</text>
 
-  <rect x="600" y="60" width="176" height="196" rx="10" fill="#ffffff" stroke="#8c959f"/>
+  <rect x="600" y="60" width="176" height="216" rx="10" fill="#ffffff" stroke="#8c959f"/>
   <text x="616" y="88" font-size="15" font-weight="600">3. Scripted</text>
   <text x="616" y="114">Data holds the logic</text>
   <text x="616" y="130">itself.</text>
